@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- TODO: Google Analytics ID (old tracking script removed) -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="icon" href="../photos/favicon.png" type="image/png" />
+    <script src="JS/config.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/i18n.js"></script>
+    <title>Shahrzad Restaurant - Menu</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="../photos/favicon.png"
+    />
+  </head>
+  <body class="fade-out">
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">Shahrzad Restaurant</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="auth-links">
+        <a
+          href="favorites.html"
+          class="auth-link auth-link--ghost"
+          id="favoritesButton"
+          >Favorites</a
+        >
+        <a href="signup.html" class="auth-link" id="loginButton"
+          >Login / Sign Up</a
+        >
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <h1>Our Menu</h1>
+      <p>TODO: menu page tagline</p>
+    </header>
+
+    <div class="menu-container">
+      <!-- Favorites Display Section -->
+      <div
+        class="favorites-display"
+        id="favoritesDisplay"
+        style="display: none"
+      >
+        <h2>My Favorites</h2>
+        <div class="favorites-list" id="favoritesList">
+          <!-- Favorites will be populated here -->
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <!-- TODO: fill in item names, tags and prices (plain numbers in Toman).
+             Names must match back-end/server.js and JS/i18n.js. -->
+        <h2 class="menu-section-title">TODO: section title 1</h2>
+
+        <h3 class="menu-subsection-title">TODO: subsection title 1</h3>
+
+        <div class="menu-item" data-item-id="201">
+          <img
+            src="../photos/menu/item-201.jpg"
+            alt="TODO: item name 1"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 1</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-201">Choose:</label>
+            <select
+              id="choice-201"
+              class="choice"
+              name="choice-201"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="201">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="202">
+          <img
+            src="../photos/menu/item-202.jpg"
+            alt="TODO: item name 2"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 2</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-202">Choose:</label>
+            <select
+              id="choice-202"
+              class="choice"
+              name="choice-202"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="202">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="203">
+          <img
+            src="../photos/menu/item-203.jpg"
+            alt="TODO: item name 3"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 3</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-203">Choose:</label>
+            <select
+              id="choice-203"
+              class="choice"
+              name="choice-203"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="203">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="204">
+          <img
+            src="../photos/menu/item-204.jpg"
+            alt="TODO: item name 4"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 4</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-204">Choose:</label>
+            <select
+              id="choice-204"
+              class="choice"
+              name="choice-204"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="204">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="205">
+          <img
+            src="../photos/menu/item-205.jpg"
+            alt="TODO: item name 5"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 5</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-205">Choose:</label>
+            <select
+              id="choice-205"
+              class="choice"
+              name="choice-205"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="205">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="206">
+          <img
+            src="../photos/menu/item-206.jpg"
+            alt="TODO: item name 6"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 6</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-206">Choose:</label>
+            <select
+              id="choice-206"
+              class="choice"
+              name="choice-206"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="206">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="207">
+          <img
+            src="../photos/menu/item-207.jpg"
+            alt="TODO: item name 7"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 7</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-207">Choose:</label>
+            <select
+              id="choice-207"
+              class="choice"
+              name="choice-207"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="207">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="208">
+          <img
+            src="../photos/menu/item-208.jpg"
+            alt="TODO: item name 8"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 8</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-208">Choose:</label>
+            <select
+              id="choice-208"
+              class="choice"
+              name="choice-208"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="208">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="209">
+          <img
+            src="../photos/menu/item-209.jpg"
+            alt="TODO: item name 9"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 9</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-209">Choose:</label>
+            <select
+              id="choice-209"
+              class="choice"
+              name="choice-209"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="209">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="210">
+          <img
+            src="../photos/menu/item-210.jpg"
+            alt="TODO: item name 10"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 10</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-210">Choose:</label>
+            <select
+              id="choice-210"
+              class="choice"
+              name="choice-210"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="210">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="211">
+          <img
+            src="../photos/menu/item-211.jpg"
+            alt="TODO: item name 11"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 11</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-211">Choose:</label>
+            <select
+              id="choice-211"
+              class="choice"
+              name="choice-211"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="211">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="212">
+          <img
+            src="../photos/menu/item-212.jpg"
+            alt="TODO: item name 12"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 12</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-212">Choose:</label>
+            <select
+              id="choice-212"
+              class="choice"
+              name="choice-212"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="212">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="213">
+          <img
+            src="../photos/menu/item-213.jpg"
+            alt="TODO: item name 13"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 13</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-213">Choose:</label>
+            <select
+              id="choice-213"
+              class="choice"
+              name="choice-213"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="213">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="214">
+          <img
+            src="../photos/menu/item-214.jpg"
+            alt="TODO: item name 14"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 14</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-214">Choose:</label>
+            <select
+              id="choice-214"
+              class="choice"
+              name="choice-214"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="214">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="215">
+          <img
+            src="../photos/menu/item-215.jpg"
+            alt="TODO: item name 15"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 15</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-215">Choose:</label>
+            <select
+              id="choice-215"
+              class="choice"
+              name="choice-215"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="215">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="216">
+          <img
+            src="../photos/menu/item-216.jpg"
+            alt="TODO: item name 16"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 16</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-216">Choose:</label>
+            <select
+              id="choice-216"
+              class="choice"
+              name="choice-216"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="216">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="217">
+          <img
+            src="../photos/menu/item-217.jpg"
+            alt="TODO: item name 17"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 17</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-217">Choose:</label>
+            <select
+              id="choice-217"
+              class="choice"
+              name="choice-217"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="217">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="218">
+          <img
+            src="../photos/menu/item-218.jpg"
+            alt="TODO: item name 18"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 18</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-218">Choose:</label>
+            <select
+              id="choice-218"
+              class="choice"
+              name="choice-218"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="218">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="219">
+          <img
+            src="../photos/menu/item-219.jpg"
+            alt="TODO: item name 19"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 19</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-219">Choose:</label>
+            <select
+              id="choice-219"
+              class="choice"
+              name="choice-219"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="219">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="220">
+          <img
+            src="../photos/menu/item-220.jpg"
+            alt="TODO: item name 20"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 20</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-220">Choose:</label>
+            <select
+              id="choice-220"
+              class="choice"
+              name="choice-220"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="220">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="221">
+          <img
+            src="../photos/menu/item-221.jpg"
+            alt="TODO: item name 21"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 21</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-221">Choose:</label>
+            <select
+              id="choice-221"
+              class="choice"
+              name="choice-221"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="221">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="222">
+          <img
+            src="../photos/menu/item-222.jpg"
+            alt="TODO: item name 22"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 22</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-222">Choose:</label>
+            <select
+              id="choice-222"
+              class="choice"
+              name="choice-222"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="222">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="223">
+          <img
+            src="../photos/menu/item-223.jpg"
+            alt="TODO: item name 23"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 23</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-223">Choose:</label>
+            <select
+              id="choice-223"
+              class="choice"
+              name="choice-223"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="223">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-item" data-item-id="224">
+          <img
+            src="../photos/menu/item-224.jpg"
+            alt="TODO: item name 24"
+          />
+          <div class="menu-item-content">
+            <h3>TODO: item name 24</h3>
+            <div class="tags"><span class="tag">TODO: tags</span></div>
+            <label for="choice-224">Choose:</label>
+            <select
+              id="choice-224"
+              class="choice"
+              name="choice-224"
+              data-single="TODO"
+            >
+              <option value="single" selected>Standard</option>
+            </select>
+            <p class="price"></p>
+            <button type="button" class="add-to-cart" data-item-id="224">
+              Add to Favorites
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer contact-box">
+      <h2>Contact With Us</h2>
+      <p class="footer-tagline">Follow us for daily specials and updates</p>
+      <div class="socials">
+        <a
+          href="#TODO-linkedin-link"
+          class="fa fa-linkedin"
+          target="_blank"
+          rel="noopener"
+          aria-label="LinkedIn"
+        ></a>
+        <a
+          href="#TODO-instagram-link"
+          class="fa fa-instagram"
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram"
+        ></a>
+        <a
+          href="#TODO-facebook-link"
+          class="fa fa-facebook"
+          target="_blank"
+          rel="noopener"
+          aria-label="Facebook"
+        ></a>
+        <a
+          href="#TODO-email"
+          class="fa fa-envelope"
+          aria-label="Email"
+        ></a>
+        <a href="#TODO-phone-number" class="fa fa-phone" aria-label="Phone"></a>
+      </div>
+      <p class="footer-copy">
+        &copy; 2026 Shahrzad Restaurant. All rights reserved.
+      </p>
+    </footer>
+  </body>
+</html>

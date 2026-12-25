@@ -1,0 +1,331 @@
+// Bilingual (English / Farsi) support for the Shahrzad website.
+// Self-contained: injects the language switcher, styles, font and applies
+// translations + RTL based on the language saved in localStorage.
+
+(function () {
+  const STORAGE_KEY = "siteLang";
+
+  // English -> Farsi dictionary for every visible string on the site.
+  const FA = {
+    // Navbar
+    "Home": "خانه",
+    "Menu": "منو",
+    "Contact": "تماس",
+    "About Us": "درباره ما",
+    "Favorites": "علاقه‌مندی‌ها",
+    "Login / Sign Up": "ورود / ثبت‌نام",
+    "Log Out": "خروج",
+
+    // Hero / home
+    "Shahrzad Restaurant": "رستوران شهرزاد",
+    "View Menu": "مشاهده منو",
+    "Our Story": "داستان ما",
+    "TODO: short tagline": "TODO: شعار کوتاه فارسی",
+    "TODO: feature 1 title": "TODO: عنوان ویژگی ۱",
+    "TODO: feature 1 description": "TODO: توضیح ویژگی ۱",
+    "TODO: feature 2 title": "TODO: عنوان ویژگی ۲",
+    "TODO: feature 2 description": "TODO: توضیح ویژگی ۲",
+    "TODO: feature 3 title": "TODO: عنوان ویژگی ۳",
+    "TODO: feature 3 description": "TODO: توضیح ویژگی ۳",
+
+    // Customer reviews
+    "What Our Customers Say": "نظر مشتریان ما",
+    "Real feedback from guests who keep coming back":
+      "بازخوردهای واقعی از مهمانانی که همیشه برمی‌گردند",
+    "TODO: customer review 1": "TODO: نظر مشتری ۱",
+    "TODO: customer name 1": "TODO: نام مشتری ۱",
+    "TODO: customer type 1": "TODO: نوع مشتری ۱",
+    "TODO: customer review 2": "TODO: نظر مشتری ۲",
+    "TODO: customer name 2": "TODO: نام مشتری ۲",
+    "TODO: customer type 2": "TODO: نوع مشتری ۲",
+    "TODO: customer review 3": "TODO: نظر مشتری ۳",
+    "TODO: customer name 3": "TODO: نام مشتری ۳",
+    "TODO: customer type 3": "TODO: نوع مشتری ۳",
+    "Follow us for daily specials and updates":
+      "ما را دنبال کنید تا از پیشنهادهای روزانه باخبر شوید",
+    "© 2026 Shahrzad Restaurant. All rights reserved.":
+      "© ۱۴۰۵ رستوران شهرزاد. تمامی حقوق محفوظ است.",
+
+    // Page headers
+    "Our Menu": "منوی ما",
+    "TODO: menu page tagline": "TODO: شعار صفحه منو",
+    "TODO: about page tagline": "TODO: شعار صفحه درباره ما",
+    "Get in Touch": "تماس با ما",
+    "We'd love to hear from you — visit us or reach out anytime":
+      "خوشحال می‌شویم از شما بشنویم — هر زمان به ما سر بزنید",
+
+    // About stats
+    "TODO: stat 1": "TODO: آمار ۱",
+    "TODO: stat 1 label": "TODO: عنوان آمار ۱",
+    "TODO: stat 2": "TODO: آمار ۲",
+    "TODO: stat 2 label": "TODO: عنوان آمار ۲",
+    "TODO: stat 3": "TODO: آمار ۳",
+    "TODO: stat 3 label": "TODO: عنوان آمار ۳",
+
+    // Shared
+    "Contact With Us": "با ما در تماس باشید",
+
+    // Menu page
+    "My Favorites": "علاقه‌مندی‌های من",
+    "Choose:": "انتخاب کنید:",
+    "One Person": "یک نفره",
+    "Medium": "متوسط",
+    "Two Persons": "دو نفره",
+    "Family": "خانواده",
+    "Standard": "استاندارد",
+    "Price on request": "تماس بگیرید",
+    "Single": "تک",
+    "Double": "دوبل",
+    "Add to Favorites": "افزودن به علاقه‌مندی‌ها",
+    "Added to Favorites!": "به علاقه‌مندی‌ها اضافه شد!",
+    "Already Favorited!": "قبلاً اضافه شده!",
+    "Remove": "حذف",
+
+    // Menu section titles
+    "TODO: section title 1": "TODO: عنوان بخش ۱",
+    "TODO: subsection title 1": "TODO: عنوان زیربخش ۱",
+
+    // Item names
+    "TODO: item name 1": "TODO: نام فارسی آیتم ۱",
+    "TODO: item name 2": "TODO: نام فارسی آیتم ۲",
+    "TODO: item name 3": "TODO: نام فارسی آیتم ۳",
+    "TODO: item name 4": "TODO: نام فارسی آیتم ۴",
+    "TODO: item name 5": "TODO: نام فارسی آیتم ۵",
+    "TODO: item name 6": "TODO: نام فارسی آیتم ۶",
+    "TODO: item name 7": "TODO: نام فارسی آیتم ۷",
+    "TODO: item name 8": "TODO: نام فارسی آیتم ۸",
+    "TODO: item name 9": "TODO: نام فارسی آیتم ۹",
+    "TODO: item name 10": "TODO: نام فارسی آیتم ۱۰",
+    "TODO: item name 11": "TODO: نام فارسی آیتم ۱۱",
+    "TODO: item name 12": "TODO: نام فارسی آیتم ۱۲",
+    "TODO: item name 13": "TODO: نام فارسی آیتم ۱۳",
+    "TODO: item name 14": "TODO: نام فارسی آیتم ۱۴",
+    "TODO: item name 15": "TODO: نام فارسی آیتم ۱۵",
+    "TODO: item name 16": "TODO: نام فارسی آیتم ۱۶",
+    "TODO: item name 17": "TODO: نام فارسی آیتم ۱۷",
+    "TODO: item name 18": "TODO: نام فارسی آیتم ۱۸",
+    "TODO: item name 19": "TODO: نام فارسی آیتم ۱۹",
+    "TODO: item name 20": "TODO: نام فارسی آیتم ۲۰",
+    "TODO: item name 21": "TODO: نام فارسی آیتم ۲۱",
+    "TODO: item name 22": "TODO: نام فارسی آیتم ۲۲",
+    "TODO: item name 23": "TODO: نام فارسی آیتم ۲۳",
+    "TODO: item name 24": "TODO: نام فارسی آیتم ۲۴",
+
+    // Tags
+    "TODO: tags": "TODO: برچسب‌ها",
+
+    // About page
+    "TODO: About us story": "TODO: داستان ما به فارسی",
+
+    // Contact page
+    "Phone Number": "شماره تلفن",
+    "Instagram": "اینستاگرام",
+    "Address": "آدرس",
+    "TODO: address": "TODO: آدرس فارسی",
+    "Opening Hours": "ساعات کاری",
+    "TODO: opening hours": "TODO: ساعات کاری به فارسی",
+    "TODO: phone number": "TODO: شماره تلفن",
+    "TODO: Instagram handle": "TODO: شناسه اینستاگرام",
+
+    // Signup / login page
+    "Login": "ورود",
+    "Sign Up": "ثبت‌نام",
+    "Log in to your account": "به حساب خود وارد شوید",
+    "Create a new account": "ساخت حساب جدید",
+    "Email": "ایمیل",
+    "Password": "رمز عبور",
+    "Password (at least 6 characters)": "رمز عبور (حداقل ۶ کاراکتر)",
+    "Logging in...": "در حال ورود...",
+    "Signing up...": "در حال ثبت‌نام...",
+
+    // Notifications / dynamic messages
+    "Please log in to add favorites": "برای افزودن به علاقه‌مندی‌ها وارد شوید",
+    "Please log in to see favorites":
+      "برای مشاهده علاقه‌مندی‌ها وارد شوید",
+    "User ID not found": "شناسه کاربر یافت نشد",
+    "Item already in favorites!": "این مورد از قبل در علاقه‌مندی‌هاست!",
+    "Added to favorites!": "به علاقه‌مندی‌ها اضافه شد!",
+    "Failed to add to favorites": "افزودن به علاقه‌مندی‌ها ناموفق بود",
+    "Error adding to favorites": "خطا در افزودن به علاقه‌مندی‌ها",
+    "Item removed": "مورد حذف شد",
+    "Failed to remove the item": "حذف مورد ناموفق بود",
+    "Error removing favorite": "خطا در حذف علاقه‌مندی",
+    "No favorites yet. Add some items from menu!":
+      "هنوز علاقه‌مندی‌ای ندارید. از منو موارد دلخواه را اضافه کنید!",
+    "Hello {name}": "سلام {name}",
+    "Do you want to log out?": "آیا می‌خواهید خارج شوید؟",
+    "Account created successfully!": "حساب با موفقیت ساخته شد!",
+    "This email is already registered. Please login or use a different email.":
+      "این ایمیل قبلاً ثبت شده است. لطفاً وارد شوید یا از ایمیل دیگری استفاده کنید.",
+    "Email and password are required": "ایمیل و رمز عبور الزامی است",
+    "Password must be at least 6 characters":
+      "رمز عبور باید حداقل ۶ کاراکتر باشد",
+    "Error connecting to server": "خطا در اتصال به سرور",
+    "Error connecting to server. Please try again.":
+      "خطا در اتصال به سرور. لطفاً دوباره تلاش کنید.",
+    "Error during registration": "خطا هنگام ثبت‌نام",
+    "Login successful": "ورود موفق",
+    "Invalid email or password": "ایمیل یا رمز عبور نادرست",
+    "Email and password required": "ایمیل و رمز عبور الزامی است",
+
+    // Page titles
+    "Shahrzad Restaurant - Menu": "رستوران شهرزاد - منو",
+    "Contact": "تماس",
+    "Login / Sign Up - Shahrzad Restaurant": "ورود / ثبت‌نام - رستوران شهرزاد",
+    "favorites": "علاقه‌مندی‌ها",
+  };
+
+  const HERO_FA_HTML =
+    "TODO: متن اصلی خط ۱ <br /> TODO: متن اصلی خط ۲ <br /> TODO: متن اصلی خط ۳";
+
+  function getLang() {
+    return localStorage.getItem(STORAGE_KEY) === "fa" ? "fa" : "en";
+  }
+
+  // Global translation helper used by other scripts for dynamic strings.
+  window.t = function (text, vars) {
+    let out = text;
+    if (getLang() === "fa" && FA[text]) {
+      out = FA[text];
+    }
+    if (vars) {
+      Object.keys(vars).forEach((k) => {
+        out = out.replace("{" + k + "}", vars[k]);
+      });
+    }
+    return out;
+  };
+
+  function injectAssets() {
+    const font = document.createElement("link");
+    font.rel = "stylesheet";
+    font.href =
+      "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css";
+    document.head.appendChild(font);
+
+    const style = document.createElement("style");
+    style.textContent = `
+      [dir="rtl"] body,
+      body.rtl { font-family: "Vazirmatn", Tahoma, sans-serif; }
+      [dir="rtl"] .nav-links { padding-right: 0; }
+      [dir="rtl"] .tags { direction: rtl; }
+      [dir="rtl"] .menu-item .choice { direction: rtl; }
+      [dir="rtl"] .feature-card,
+      [dir="rtl"] .about-card,
+      [dir="rtl"] .contact-card,
+      [dir="rtl"] .review-card { text-align: right; }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function injectSwitcher() {
+    const container = document.querySelector(".auth-links");
+    if (!container || container.querySelector(".lang-switch")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lang-switch";
+    btn.textContent = getLang() === "fa" ? "English" : "فارسی";
+    btn.addEventListener("click", function () {
+      const next = getLang() === "fa" ? "en" : "fa";
+      localStorage.setItem(STORAGE_KEY, next);
+      location.reload();
+    });
+    container.appendChild(btn);
+  }
+
+  function translatePage() {
+    const lang = getLang();
+
+    const textSelectors = [
+      ".nav-brand",
+      ".nav-links a",
+      ".auth-link",
+      ".hero h1",
+      ".hero h2",
+      ".hero-eyebrow",
+      ".hero-btn",
+      ".btn",
+      ".feature-card h3",
+      ".feature-card p",
+      ".reviews-header h2",
+      ".reviews-header p",
+      ".review-text",
+      ".review-name",
+      ".review-meta",
+      ".page-header h1",
+      ".page-header p",
+      ".contact-box h2",
+      ".footer-tagline",
+      ".footer-copy",
+      ".menu-item h3",
+      ".menu-item .tag",
+      ".menu-item label",
+      ".menu-item .choice option",
+      ".add-to-cart",
+      ".favorites-display h2",
+      ".menu-section-title",
+      ".menu-subsection-title",
+      ".favorites-container h1",
+      ".about-card p",
+      ".stat-label",
+      ".stat-number",
+      ".contact-card .label",
+      ".contact-link span",
+      ".icon-text span",
+      ".tab-btn",
+      ".auth-form h2",
+      ".auth-form button[type='submit']",
+    ].join(",");
+
+    document.querySelectorAll(textSelectors).forEach((el) => {
+      if (el.dataset.i18nEn === undefined) el.dataset.i18nEn = el.textContent;
+      const original = el.dataset.i18nEn;
+      const key = original.trim().replace(/\s+/g, " ");
+      if (lang === "fa" && FA[key]) {
+        el.textContent = FA[key];
+      } else {
+        el.textContent = original;
+      }
+    });
+
+    document.querySelectorAll("input[placeholder]").forEach((el) => {
+      if (el.dataset.i18nPh === undefined)
+        el.dataset.i18nPh = el.getAttribute("placeholder");
+      const original = el.dataset.i18nPh;
+      const key = original.trim().replace(/\s+/g, " ");
+      el.setAttribute(
+        "placeholder",
+        lang === "fa" && FA[key] ? FA[key] : original
+      );
+    });
+
+    const heroP = document.querySelector(".hero p");
+    if (heroP) {
+      if (heroP.dataset.i18nHtml === undefined)
+        heroP.dataset.i18nHtml = heroP.innerHTML;
+      heroP.innerHTML = lang === "fa" ? HERO_FA_HTML : heroP.dataset.i18nHtml;
+    }
+
+    if (document.documentElement.dataset.i18nTitle === undefined)
+      document.documentElement.dataset.i18nTitle = document.title;
+    const title0 = document.documentElement.dataset.i18nTitle.trim();
+    document.title =
+      lang === "fa" && FA[title0]
+        ? FA[title0]
+        : document.documentElement.dataset.i18nTitle;
+
+    document.documentElement.lang = lang === "fa" ? "fa" : "en";
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    document.body.classList.toggle("rtl", lang === "fa");
+
+    if (typeof window.initMenuPrices === "function") {
+      window.initMenuPrices();
+    }
+  }
+
+  injectAssets();
+  document.addEventListener("DOMContentLoaded", function () {
+    injectSwitcher();
+    translatePage();
+  });
+})();
