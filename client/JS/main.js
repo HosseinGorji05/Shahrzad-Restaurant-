@@ -188,18 +188,10 @@ function initReviewsMarquee() {
 
   let x = 0;
   let halfWidth = 0;
-  let paused = false;
   const SPEED = 0.5; // px per frame
 
-  // Pause on desktop hover only
-  const marquee = track.closest('.reviews-marquee');
-  if (marquee) {
-    marquee.addEventListener('mouseenter', function() { paused = true; });
-    marquee.addEventListener('mouseleave', function() { paused = false; });
-  }
-
   function tick() {
-    if (!paused && halfWidth > 0) {
+    if (halfWidth > 0) {
       x -= SPEED;
       // When we've scrolled exactly one full set, snap back seamlessly
       if (x <= -halfWidth) x += halfWidth;
@@ -209,7 +201,8 @@ function initReviewsMarquee() {
   }
 
   function measure() {
-    halfWidth = track.scrollWidth / 2;
+    // Distance from the first card to its clone, so the loop restarts without a jump
+    halfWidth = track.children[origCards.length].offsetLeft - track.children[0].offsetLeft;
     if (halfWidth < 10) {
       // Layout not ready yet, retry
       setTimeout(measure, 50);
