@@ -144,3 +144,4 @@ vite.config.ts.timestamp-*
 # Photos the website does not use (kept on this computer only)
 photos/WhatsApp Image*
 back-end/images/
+photos/Screenshot*

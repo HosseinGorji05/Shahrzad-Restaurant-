@@ -20,27 +20,35 @@
     "Shahrzad Restaurant": "رستوران شهرزاد",
     "View Menu": "مشاهده منو",
     "Our Story": "داستان ما",
-    "TODO: short tagline": "TODO: شعار کوتاه فارسی",
-    "TODO: feature 1 title": "TODO: عنوان ویژگی ۱",
-    "TODO: feature 1 description": "TODO: توضیح ویژگی ۱",
-    "TODO: feature 2 title": "TODO: عنوان ویژگی ۲",
-    "TODO: feature 2 description": "TODO: توضیح ویژگی ۲",
-    "TODO: feature 3 title": "TODO: عنوان ویژگی ۳",
-    "TODO: feature 3 description": "TODO: توضیح ویژگی ۳",
+    "Best in Tehran": "بهترین در تهران",
+    "Fresh Ingredients": "مواد اولیه تازه",
+    "Only the finest, locally sourced ingredients in every dish we serve.":
+      "بهترین مواد اولیه محلی در هر غذایی که سرو می‌کنیم.",
+    "Authentic Recipes": "دستورهای اصیل",
+    "Traditional flavors blended with modern techniques for a unique taste.":
+      "طعم‌های سنتی با تکنیک‌های مدرن برای تجربه‌ای منحصربه‌فرد.",
+    "Cozy Atmosphere": "فضای دلنشین",
+    "A warm, welcoming space perfect for family dinners and gatherings.":
+      "فضایی گرم و صمیمی، مناسب برای دورهمی‌های خانوادگی.",
 
     // Customer reviews
     "What Our Customers Say": "نظر مشتریان ما",
-    "Real feedback from guests who keep coming back":
-      "بازخوردهای واقعی از مهمانانی که همیشه برمی‌گردند",
-    "TODO: customer review 1": "TODO: نظر مشتری ۱",
-    "TODO: customer name 1": "TODO: نام مشتری ۱",
-    "TODO: customer type 1": "TODO: نوع مشتری ۱",
-    "TODO: customer review 2": "TODO: نظر مشتری ۲",
-    "TODO: customer name 2": "TODO: نام مشتری ۲",
-    "TODO: customer type 2": "TODO: نوع مشتری ۲",
-    "TODO: customer review 3": "TODO: نظر مشتری ۳",
-    "TODO: customer name 3": "TODO: نام مشتری ۳",
-    "TODO: customer type 3": "TODO: نوع مشتری ۳",
+    "Sample reviews for now. Real ones are coming soon.":
+      "فعلاً نظرات نمونه هستند. نظرات واقعی به‌زودی اضافه می‌شوند.",
+    "The koobideh was juicy, and the rice was light and fluffy.":
+      "کوبیده آبدار بود و برنج سبک و خوش‌پخت",
+    "Zereshk polo that tastes just like home cooking.":
+      "زرشک پلویی که درست طعم غذای خانگی را می‌دهد",
+    "A warm, cozy place for a family dinner.":
+      "جایی گرم و دلنشین برای یک شام خانوادگی",
+    "The ghormeh sabzi was rich, fragrant, and full of flavor.":
+      "قرمه سبزی جاافتاده، خوش‌عطر و پر از طعم بود",
+    "The joojeh kebab was tender and grilled just right.":
+      "جوجه کباب نرم بود و به اندازه کباب شده بود",
+    "Friendly service and generous portions.":
+      "برخورد صمیمانه و غذای پر و پیمان",
+    "Sample Guest": "مهمان نمونه",
+    "Sample review": "نظر نمونه",
     "Follow us for daily specials and updates":
       "ما را دنبال کنید تا از پیشنهادهای روزانه باخبر شوید",
     "© 2026 Shahrzad Restaurant. All rights reserved.":
@@ -48,7 +56,8 @@
 
     // Page headers
     "Our Menu": "منوی ما",
-    "TODO: menu page tagline": "TODO: شعار صفحه منو",
+    "Authentic Persian kebabs, stews, and rice dishes":
+      "کباب‌ها، خورش‌ها و پلوهای اصیل ایرانی",
     "TODO: about page tagline": "TODO: شعار صفحه درباره ما",
     "Get in Touch": "تماس با ما",
     "We'd love to hear from you — visit us or reach out anytime":
@@ -81,35 +90,30 @@
     "Already Favorited!": "قبلاً اضافه شده!",
     "Remove": "حذف",
 
-    // Menu section titles
-    "TODO: section title 1": "TODO: عنوان بخش ۱",
-    "TODO: subsection title 1": "TODO: عنوان زیربخش ۱",
-
     // Item names
-    "TODO: item name 1": "TODO: نام فارسی آیتم ۱",
-    "TODO: item name 2": "TODO: نام فارسی آیتم ۲",
-    "TODO: item name 3": "TODO: نام فارسی آیتم ۳",
+    "Chelo Koobideh (Single Skewer)": "چلو کوبیده تک سیخ",
+    "Chelo Koobideh": "چلو کوبیده",
+    "Kebab Barg": "کباب برگ",
     "TODO: item name 4": "TODO: نام فارسی آیتم ۴",
-    "TODO: item name 5": "TODO: نام فارسی آیتم ۵",
-    "TODO: item name 6": "TODO: نام فارسی آیتم ۶",
+    "Joojeh Kebab": "جوجه کباب",
     "TODO: item name 7": "TODO: نام فارسی آیتم ۷",
-    "TODO: item name 8": "TODO: نام فارسی آیتم ۸",
-    "TODO: item name 9": "TODO: نام فارسی آیتم ۹",
-    "TODO: item name 10": "TODO: نام فارسی آیتم ۱۰",
-    "TODO: item name 11": "TODO: نام فارسی آیتم ۱۱",
-    "TODO: item name 12": "TODO: نام فارسی آیتم ۱۲",
-    "TODO: item name 13": "TODO: نام فارسی آیتم ۱۳",
-    "TODO: item name 14": "TODO: نام فارسی آیتم ۱۴",
-    "TODO: item name 15": "TODO: نام فارسی آیتم ۱۵",
+    "Vaziri Kebab": "وزیری",
+    "Soltani Kebab": "سلطانی",
+    "Chelo Loghmeh Zaferani": "چلو لقمه زعفرانی",
+    "Chelo Mix Kebab": "چلو میکس",
+    "Akbar Joojeh": "اکبر جوجه",
+    "Chicken Schnitzel": "شنیسل مرغ",
+    "Zereshk Polo": "زرشک پلو",
+    "Baghali Polo with Chicken": "باقالی پلو با مرغ",
     "TODO: item name 16": "TODO: نام فارسی آیتم ۱۶",
     "TODO: item name 17": "TODO: نام فارسی آیتم ۱۷",
-    "TODO: item name 18": "TODO: نام فارسی آیتم ۱۸",
-    "TODO: item name 19": "TODO: نام فارسی آیتم ۱۹",
-    "TODO: item name 20": "TODO: نام فارسی آیتم ۲۰",
+    "Chelo Mahi (Fish with Rice)": "چلو ماهی",
+    "Chelo Ghormeh Sabzi": "چلو قرمه سبزی",
+    "Chelo Gheymeh": "چلو قیمه",
     "TODO: item name 21": "TODO: نام فارسی آیتم ۲۱",
-    "TODO: item name 22": "TODO: نام فارسی آیتم ۲۲",
-    "TODO: item name 23": "TODO: نام فارسی آیتم ۲۳",
-    "TODO: item name 24": "TODO: نام فارسی آیتم ۲۴",
+    "Gheymeh Bademjan": "قیمه بادمجان",
+    "Barley Soup": "سوپ جو",
+    "Chelo (Persian Rice)": "چلو",
 
     // Tags
     "TODO: tags": "TODO: برچسب‌ها",
@@ -176,7 +180,7 @@
   };
 
   const HERO_FA_HTML =
-    "TODO: متن اصلی خط ۱ <br /> TODO: متن اصلی خط ۲ <br /> TODO: متن اصلی خط ۳";
+    "طعم اصیل و واقعی. <br /> فضایی گرم و دلنشین.";
 
   function getLang() {
     return localStorage.getItem(STORAGE_KEY) === "fa" ? "fa" : "en";
