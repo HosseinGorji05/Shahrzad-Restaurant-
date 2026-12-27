@@ -66,6 +66,11 @@ body.rtl,
   font-family: "Vazirmatn", var(--font-body);
 }
 
+/* Persian letters join together; letter-spacing pulls them apart on iPhone */
+[dir="rtl"] body *:not(.review-stars):not(.fa) {
+  letter-spacing: normal !important;
+}
+
 .fade-out {
   opacity: 0;
 }
