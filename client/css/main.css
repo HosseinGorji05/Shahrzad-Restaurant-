@@ -800,8 +800,10 @@ body h1 {
     align-items: center;
   }
 
+  /* Fill the whole first screen (svh = the part visible with the address bar) */
   .hero-wrapper {
-    min-height: 88vh;
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
   .hero {
@@ -824,9 +826,17 @@ body h1 {
   }
 
   .hero-actions {
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: nowrap;
     gap: 0.75rem;
+  }
+
+  .hero-actions .btn {
+    width: auto;
+    padding: 0.8rem 1.4rem;
+  }
+
+  .hero-actions .btn-outline {
+    background: rgba(26, 23, 20, 0.45);
   }
 
   .btn {
@@ -907,6 +917,33 @@ body h1 {
   [dir="rtl"] .notification {
     left: 1rem;
     right: 1rem;
+  }
+}
+
+/* Phones and tablets held upright: tall picture, text on top, dishes below */
+@media (max-width: 768px) and (orientation: portrait) {
+  .hero-wrapper {
+    align-items: flex-start;
+    background-image: url("../../photos/home-banner-mobile.jpg");
+    background-position: center bottom;
+  }
+
+  /* Space under the top bar grows with the screen height */
+  .hero {
+    padding-top: calc(var(--nav-offset) + clamp(1.5rem, 25svh - 7.9rem, 6rem));
+  }
+
+  .hero p {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-wrapper::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(26, 23, 20, 0.7) 0%,
+      rgba(26, 23, 20, 0.5) 55%,
+      rgba(26, 23, 20, 0.15) 100%
+    );
   }
 }
 
